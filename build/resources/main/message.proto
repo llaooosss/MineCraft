@@ -1,0 +1,9 @@
+syntax = "proto3";
+package com.company.iotmod.proto;
+
+option java_package = "com.company.iotmod.proto";
+option java_outer_classname = "MessagesProto";
+
+message Message {
+  string text = 1;
+}

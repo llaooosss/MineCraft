@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "iotmod",
+  "version": "0.1.0",
+  "name": "IOT Proto Mod",
+  "description": "Protobuf message -> server -> Postgres via Hibernate.",
+  "authors": [
+    "Ilya"
+  ],
+  "license": "MIT",
+  "icon": "assets/iotmod/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.company.iotmod.IotMod"
+    ],
+    "client": [
+      "com.company.iotmod.client.IotModClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.9",
+    "minecraft": ">=1.21",
+    "fabric-api": "*"
+  }
+}

@@ -1,0 +1,58 @@
+Fabric мод на Minecraft 1.21.8 с PostgreSQL, Flyway, Hibernate и Protobuf.
+
+Как запустить проект
+
+1. Поднять базу данных (Postgres + Adminer)
+
+Перейти в папку `deploy` и запустить docker-compose:
+```bash
+- cd deploy
+- docker-compose up -d
+
+- docker compose ps
+- docker compose logs -f postgres
+- http://localhost:8080
+
+2. Принять EULA (иначе сервер не запустится)
+
+- mkdir -p run
+- echo "eula=true" > run/eula.txt
+
+3. Скопировать конфиг мода
+
+- mkdir -p run/config
+- cp config/iotmod.properties run/config/iotmod.properties
+
+4. Собрать проект (Gradle)
+
+- ./gradlew clean build
+
+5. Запустить сервер Minecraft
+
+- ./gradlew runServer
+
+6. Запустить клиент Minecraft (в другом окне терминала)
+
+- ./gradlew runClient
+
+7. Проверить данные в базе
+
+- docker exec -it iotmod-postgres psql -U mcuser -d mc -c "SELECT id, uuid, text FROM messages ORDER BY id DESC LIMIT 5;"
+
+8. Остановить контейнеры и удалить данные
+
+- cd deploy
+- docker compose down -v
+
+⚙️ Конфигурация
+
+Файл: config/iotmod.properties (копируется в run/config/iotmod.properties)
+
+Стэк
+Fabric API — основа мода
+Protobuf 3 — сериализация сообщений
+Hibernate ORM + JPA — работа с БД
+Flyway — миграции
+PostgreSQL 16 — база данных
+Docker Compose — инфраструктура
+Java 21 / Gradle 8.14 — сборка и запуск
